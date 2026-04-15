@@ -1,0 +1,56 @@
+@using CreativeIdeasApp.Models.ViewModels
+@model RegisterViewModel
+@{
+    ViewData["Title"] = "Registrar Equipo";
+}
+
+<div class="page-hero">
+    <h1 class="page-title">Registrar Equipo</h1>
+    <p class="page-subtitle">Creá tu equipo para comenzar a postular ideas creativas.</p>
+</div>
+
+<div class="form-card">
+    <form asp-action="Register" method="post">
+        @Html.AntiForgeryToken()
+
+        <div asp-validation-summary="ModelOnly" class="validation-summary"></div>
+
+        <div class="form-group">
+            <label asp-for="NombreEquipo" class="form-label"></label>
+            <input asp-for="NombreEquipo" class="form-input" placeholder="Ej: Los Innovadores" />
+            <span asp-validation-for="NombreEquipo" class="field-error"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="Password" class="form-label"></label>
+            <input asp-for="Password" class="form-input" placeholder="••••••••" />
+            <span asp-validation-for="Password" class="field-error"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="ConfirmPassword" class="form-label"></label>
+            <input asp-for="ConfirmPassword" class="form-input" placeholder="••••••••" />
+            <span asp-validation-for="ConfirmPassword" class="field-error"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="CantidadIntegrantes" class="form-label"></label>
+            <select asp-for="CantidadIntegrantes" class="form-input">
+                <option value="1">1 integrante</option>
+                <option value="2">2 integrantes</option>
+            </select>
+            <span asp-validation-for="CantidadIntegrantes" class="field-error"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="NombresIntegrantes" class="form-label"></label>
+            <input asp-for="NombresIntegrantes" class="form-input" placeholder="Ej: Juan García, María López" />
+            <span asp-validation-for="NombresIntegrantes" class="field-error"></span>
+            <small class="form-hint">Separados por coma si son 2 integrantes.</small>
+        </div>
+
+        <button type="submit" class="btn-primary btn-full">Registrar Equipo</button>
+
+        <p class="form-footer">¿Ya tenés cuenta? <a asp-action="Login" class="link">Iniciar Sesión</a></p>
+    </form>
+</div>

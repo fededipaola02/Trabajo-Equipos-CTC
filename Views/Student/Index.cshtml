@@ -1,0 +1,58 @@
+@model CreativeIdeasApp.Models.Team
+
+@{
+    ViewData["Title"] = "Mi Panel";
+}
+
+<div class="dashboard-header">
+    <div class="header-content">
+        <h1 class="page-title">Bienvenido, @Model.NombreEquipo</h1>
+        <p class="page-subtitle">Panel de control del equipo. Integrantes: @Model.NombresIntegrantes.</p>
+    </div>
+    <div class="header-actions">
+        <a asp-action="PostIdea" class="btn-primary">Postular Nueva Idea</a>
+    </div>
+</div>
+
+<div class="ideas-section">
+    <h2 class="section-title">Nuestras Ideas Postuladas</h2>
+
+    @if (!Model.Ideas.Any())
+    {
+        <div class="empty-state">
+            <span class="empty-icon">📝</span>
+            <p>Todavía no han postulado ninguna idea.</p>
+            <a asp-action="PostIdea" class="btn-outline">Escribir la primera idea</a>
+        </div>
+    }
+    else
+    {
+        <div class="ideas-grid">
+            @foreach (var idea in Model.Ideas.OrderByDescending(i => i.FechaPostulacion))
+            {
+                <div class="idea-card @(idea.Aprobada ? "card-approved" : "")">
+                    <div class="idea-header">
+                        <span class="idea-date">@idea.FechaPostulacion.ToString("dd MMM yyyy - HH:mm")</span>
+                        @if (idea.Aprobada)
+                        {
+                            <span class="badge badge-success">✅ Aprobada</span>
+                        }
+                        else
+                        {
+                            <span class="badge badge-pending">⏳ Pendiente</span>
+                        }
+                    </div>
+                    <div class="idea-body">
+                        <p class="idea-text">@idea.Texto</p>
+                    </div>
+                    <div class="idea-footer">
+                        @if (!idea.Aprobada)
+                        {
+                            <a asp-action="PostIdea" class="btn-sm btn-outline">Modificar (Aún no aprobada)</a>
+                        }
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>

@@ -1,0 +1,61 @@
+@model IEnumerable<CreativeIdeasApp.Models.Idea>
+
+@{
+    ViewData["Title"] = "Panel del Profesor";
+}
+
+<div class="dashboard-header">
+    <div class="header-content">
+        <h1 class="page-title">Revisiones Pendientes</h1>
+        <p class="page-subtitle">Ideas postuladas ordenadas por fecha más reciente.</p>
+    </div>
+</div>
+
+<div class="ideas-section">
+    @if (!Model.Any())
+    {
+        <div class="empty-state">
+            <span class="empty-icon">📂</span>
+            <p>No hay ninguna idea postulada por los equipos.</p>
+        </div>
+    }
+    else
+    {
+        <div class="cards-table-wrapper">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Fecha</th>
+                        <th>Equipo</th>
+                        <th>Idea</th>
+                        <th>Estado</th>
+                        <th>Acción</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var idea in Model)
+                    {
+                        <tr>
+                            <td>@idea.FechaPostulacion.ToString("dd/MM/yyyy HH:mm")</td>
+                            <td><strong>@idea.Team?.NombreEquipo</strong></td>
+                            <td class="text-truncate" style="max-width: 300px;">@idea.Texto</td>
+                            <td>
+                                @if (idea.Aprobada)
+                                {
+                                    <span class="badge badge-success">Aprobada</span>
+                                }
+                                else
+                                {
+                                    <span class="badge badge-pending">Pendiente</span>
+                                }
+                            </td>
+                            <td>
+                                <a asp-action="Validate" asp-route-id="@idea.Id" class="btn-sm btn-primary">Analizar</a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>

@@ -1,0 +1,60 @@
+@using CreativeIdeasApp.Models.ViewModels
+@model ValidateIdeaViewModel
+
+@{
+    ViewData["Title"] = "Validar Idea";
+    var idea = ViewBag.Idea as CreativeIdeasApp.Models.Idea;
+}
+
+<div class="page-hero">
+    <h1 class="page-title">Validar Idea</h1>
+    <p class="page-subtitle">Revisión de la idea postulada por <strong>@idea?.Team?.NombreEquipo</strong>.</p>
+</div>
+
+<div class="form-card" style="max-width: 800px;">
+    
+    <div class="idea-detail-box">
+        <h3 class="idea-detail-title">Texto de la Idea Postulada:</h3>
+        <p class="idea-detail-text">@idea?.Texto</p>
+        <div class="idea-meta">🗓️ Postulada el: @idea?.FechaPostulacion.ToString("dd MMMM yyyy - HH:mm")</div>
+    </div>
+
+    <form asp-action="Validate" method="post" class="mt-4">
+        @Html.AntiForgeryToken()
+        <input type="hidden" asp-for="IdeaId" />
+
+        <h3 class="section-title">Criterios de Evaluación</h3>
+        
+        <div class="checkbox-group">
+            <label class="checkbox-label">
+                <input type="checkbox" asp-for="EsCreativa" />
+                <span class="custom-checkbox"></span>
+                ¿Es una idea verdaderamente creativa?
+            </label>
+        </div>
+
+        <div class="checkbox-group">
+            <label class="checkbox-label">
+                <input type="checkbox" asp-for="EstaBienPlanteada" />
+                <span class="custom-checkbox"></span>
+                ¿Está bien planteada y redactada?
+            </label>
+        </div>
+
+        <hr class="divider" />
+
+        <div class="checkbox-group highlight-checkbox">
+            <label class="checkbox-label">
+                <input type="checkbox" asp-for="Aprobada" />
+                <span class="custom-checkbox"></span>
+                <strong>Aprobar Idea Definitivamente</strong>
+            </label>
+            <small class="form-hint" style="margin-left: 32px;">Si marcas esto, el equipo no podrá modificarla más.</small>
+        </div>
+
+        <div class="form-actions mt-4">
+            <a asp-action="Index" class="btn-outline">Volver</a>
+            <button type="submit" class="btn-primary">Guardar Evaluación</button>
+        </div>
+    </form>
+</div>

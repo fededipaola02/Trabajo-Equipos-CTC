@@ -1,0 +1,42 @@
+@using CreativeIdeasApp.Models.ViewModels
+@model PostIdeaViewModel
+
+@{
+    ViewData["Title"] = "Postular Idea";
+    bool tieneExistente = ViewBag.IdeaExistenteId != null;
+    bool esAprobada = ViewBag.IdeaAprobada ?? false;
+}
+
+<div class="page-hero">
+    <h1 class="page-title">@(tieneExistente ? "Modificar Idea" : "Postular Idea")</h1>
+    <p class="page-subtitle">Asegurate de que ninguna otra idea sea igual para el proyecto integrador.</p>
+</div>
+
+<div class="form-card">
+    @if (esAprobada)
+    {
+        <div class="alert alert-success">
+            <span class="alert-icon">🔒</span>
+            Tu idea ya fue aprobada y no puede ser modificada.
+        </div>
+        <a asp-action="Index" class="btn-outline btn-full">Volver al Panel</a>
+    }
+    else
+    {
+        <form asp-action="PostIdea" method="post">
+            @Html.AntiForgeryToken()
+            <input type="hidden" name="ideaExistenteId" value="@ViewBag.IdeaExistenteId" />
+
+            <div asp-validation-summary="ModelOnly" class="validation-summary"></div>
+
+            <div class="form-group">
+                <label asp-for="Texto" class="form-label"></label>
+                <textarea asp-for="Texto" class="form-input textarea-large" placeholder="Escribí aquí el detalle de la idea..."></textarea>
+                <span asp-validation-for="Texto" class="field-error"></span>
+            </div>
+
+            <button type="submit" class="btn-primary btn-full">@(tieneExistente ? "Actualizar Idea" : "Postular Idea")</button>
+            <a asp-action="Index" class="btn-outline btn-full mt-3" style="display:block; text-align:center;">Cancelar</a>
+        </form>
+    }
+</div>
